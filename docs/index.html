@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Change one fact, compare two futures. Explore controlled tests of knowledge use in video world models, from paired simulations to real videos.">
+<title>Counterfactual Fact Edits · SceneGraph WMs</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="site.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#study">Skip to the results</a>
+<header id="top">
+<nav class="wrap"><a href="#top" class="logo"><img src="mark.svg" width="36" height="36" alt="">SceneGraph WMs</a>
+<div class="links"><a href="#experiment">Demo</a><a href="#study">Results</a><a href="#real">Real video</a><a href="#cite">Cite</a></div>
+<a class="source" href="https://github.com/SceneGraph-WMs/fact-edits">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="night">
+<div class="wrap hero">
+<section class="opening">
+<div class="eyebrow"><i></i> Video world models &nbsp; / &nbsp; Research companion</div>
+<h1>Evaluating Knowledge Use in Video World Models through <em>Counterfactual Fact Edits</em></h1>
+<p class="lead">A model can predict how an object will move from its name alone. What happens when the name stays the same and its recorded mass changes?</p>
+<p class="authors">Madhur Thareja<sup>1</sup> &nbsp; Anushka Pawar<sup>1</sup><br>Amit Sheth<sup>1</sup> &nbsp; Kaushik Roy<sup>2</sup></p>
+<p class="aff"><sup>1</sup> Indian AI Research Organisation, India<br><sup>2</sup> The University of Alabama, USA</p>
+<div class="actions"><a class="solid" href="#study">Explore results ↓</a><a href="https://github.com/SceneGraph-WMs/fact-edits/blob/main/METHODS.md">Methods ↗</a></div>
+</section>
+<section class="lab" id="experiment" aria-label="Interactive illustration">
+<div class="labhead"><div><small>01 &nbsp; / &nbsp; Interactive illustration</small><h2>One edit, two futures</h2></div><button id="play" type="button">Replay ↻</button></div>
+<div class="tabs" id="edits" aria-label="Edit type" role="group">
+<button aria-pressed="true">Direct</button><button aria-pressed="false">Inherited</button><button aria-pressed="false">Override</button><button aria-pressed="false">Irrelevant</button>
+</div>
+<svg viewBox="0 0 600 358" id="scene" role="img" aria-label="Two animated tabletop pushes under the original and edited material records"></svg>
+<div class="time"><label for="scrub">Progress</label><input id="scrub" type="range" min="0" max="1000" value="1000"><output id="clock" for="scrub">100%</output></div>
+<p id="why" aria-live="polite"></p>
+<details><summary>How to read this illustration</summary>The same idealized impulse acts on both targets. The lighter target slides farther under constant deceleration. The motion is a schematic illustration. The study uses MuJoCo rollouts and scores differences in video features. All charts below use reported measurements.</details>
+</section>
+</div></div>
+<noscript>This page needs JavaScript for the interactive displays. <a href="results.json">Download the underlying results</a>.</noscript>
+<section id="study" class="wrap chapter">
+<div class="eyebrow">02 &nbsp; / &nbsp; Evidence from paired simulations</div>
+<div class="split"><h2>Similar forecasts can hide different behavior.</h2><p>Replacing a material changes both its name and its mass. Revising a record keeps the name fixed. Only the second test reveals whether a forecast tracks a revision when the usual association breaks down.</p></div>
+<div class="controls"><strong>Records withheld during training</strong><div class="tabs" role="group" aria-label="Records withheld" id="hide"><button aria-pressed="true">None</button><button aria-pressed="false">20%</button></div></div>
+<div class="charts" id="compare" aria-live="polite"></div>
+<p class="note" id="contrast"></p>
+<details><summary>What do the scores measure?</summary>Forecast error averages absolute errors over both futures on the 10% of tokens whose true features differ most, including ties. Lower is better. Edit alignment is a cosine between predicted and true changes across all tokens, ranging from −1 to 1. A zero predicted change scores zero. The two direct tests use 200 substitution pairs and 153 fixed-name edits. The inherited test uses 147 edits. Each condition uses three training seeds.</details>
+<div class="panel mixture">
+<div><small>Change the evaluation set</small><h3>What if a record is missing?</h3><p>Adjust the fraction of missing records at test time. The remaining cases are split equally among direct, inherited and exceptional properties.</p>
+<label for="missing">Missing at evaluation <output id="missingLabel" for="missing">25%</output></label>
+<input id="missing" type="range" min="0" max="100" value="25">
+<p class="caption">Reweighted estimates from Table 2, with group means held fixed. No model is retrained.</p></div>
+<div><div class="metric">Expected forecast error ↓</div><div id="mixBars"></div><p id="mixNote"></p></div>
+</div>
+</section>
+<section class="tint"><div class="wrap chapter">
+<div class="eyebrow">03 &nbsp; / &nbsp; Objects and motion</div>
+<div class="split"><h2>Which object does the fact describe?</h2><p>When the model receives explicit attributes, assigning them to the wrong image regions removes 87% of the improvement over video and action alone. Observing repeated pushes also lets us ask the inverse question.</p></div>
+<div class="duo">
+<article><small>Object correspondence · Figure 3</small><h3>Assigning facts to pixels</h3><div id="boxes"></div><p class="caption">Mean error ↓ on 332 paired changes to mass or attachment. The wrong-box control permutes assignments at test time.</p></article>
+<article><small>Inverse inference · Table 3</small><h3>Recovering mass from motion</h3>
+<div class="tabs" role="group" id="shots" aria-label="Observed pushes"><button aria-pressed="true">1 push</button><button aria-pressed="false">2</button><button aria-pressed="false">4</button><button aria-pressed="false">8</button></div>
+<div id="inference" aria-live="polite"></div><p class="caption">Binary accuracy ↑ across 32 unseen materials. Repeated subsets draw from the same 12 observations per material.</p></article></div>
+</div></section>
+<section id="real" class="wrap chapter">
+<div class="eyebrow">04 &nbsp; / &nbsp; Real video</div>
+<div class="split"><h2>How much does a name explain?</h2><p>On Physics 101 trials that defy the usual slope rule, a name accounts for 13.0 of the 16.3 percentage points gained by adding a name and retrieved facts. The effect of facts alone is harder to isolate.</p></div>
+<div class="duo">
+<article><small>Physics 101 · Table 4</small><h3>Predicting arrival at the table</h3>
+<div class="tabs" id="strata" role="group" aria-label="Trial group"><button aria-pressed="true">Exceptions · 240</button><button aria-pressed="false">Regular · 1,552</button></div>
+<div id="ramp" aria-live="polite"></div><p class="caption">Outcome accuracy ↑ from a probe on predicted features. Groups are defined using observed outcomes.</p></article>
+<article><small>Action Genome · Appendix G</small><h3>Forecasting with shuffled relations</h3><div id="ag"></div>
+<p class="caption">Error reduction ↑ at step eight relative to copying the last representation, on held-out combinations. One training seed per condition.</p><p>Rewiring the graph changes the reported improvement by only 0.1 percentage points. Evidence for a benefit from the graph structure is limited in this setting.</p></article>
+</div>
+</section>
+<footer id="cite"><div class="wrap chapter">
+<div class="eyebrow">05 &nbsp; / &nbsp; Research resources</div>
+<div class="split"><div><h2>Explore the evidence.</h2><p>These displays use rounded manuscript values. The public repository includes reference scoring functions, synthetic test inputs, and the calculations behind the charts.</p>
+<div class="actions"><a class="solid" download href="results.json">Results JSON ↓</a><a href="https://github.com/SceneGraph-WMs/fact-edits">Repository ↗</a></div></div>
+<div class="citation"><div class="controls"><strong>Cite the manuscript</strong><button id="copy">Copy BibTeX</button></div>
+<pre id="bib">@unpublished{thareja_fact_edits,
+  author = {Thareja, Madhur and Pawar, Anushka and
+            Sheth, Amit and Roy, Kaushik},
+  title = {Evaluating Knowledge Use in Video World
+           Models through Counterfactual Fact Edits},
+  note = {Research manuscript},
+  url = {https://scenegraph-wms.github.io/fact-edits/}
+}</pre></div></div>
+<div class="bottom"><a href="https://github.com/SceneGraph-WMs">SceneGraph WMs ↗</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
+</main>
+</body></html>

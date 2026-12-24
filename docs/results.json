@@ -1,0 +1,22 @@
+{
+  "source": "Evaluating Knowledge Use in Video World Models through Counterfactual Fact Edits, manuscript. Values are rounded as reported.",
+  "samples": {"substitutionPairsPerGroup":200,"directEdits":153,"categoryEdits":147,"absentEdits":300,"attributePairs":332,"materials":32,"observationsPerMaterial":12,"regular":1552,"exception":240},
+  "training": [
+    {"name":"Fixed","hide":0,"direct":0.254,"inherited":0.255,"exception":0.314,"missing":0.261,"factCosine":-0.007,"categoryCosine":0.002,"absentRatio":0.930},
+    {"name":"Fixed","hide":20,"direct":0.255,"inherited":0.255,"exception":0.329,"missing":0.263,"factCosine":-0.009,"categoryCosine":-0.001,"absentRatio":0.880},
+    {"name":"Randomized","hide":0,"direct":0.251,"inherited":0.254,"exception":0.251,"missing":0.346,"factCosine":0.475,"categoryCosine":0.462,"absentRatio":0.010},
+    {"name":"Randomized","hide":20,"direct":0.251,"inherited":0.254,"exception":0.252,"missing":0.259,"factCosine":0.472,"categoryCosine":0.467,"absentRatio":0.010}
+  ],
+  "baselines": {
+    "columns":["direct","inherited","exception","missing","factCosine","categoryCosine"],
+    "Video":[0.338,0.335,0.339,0.334,0,0],
+    "Paragraph":[0.326,0.325,0.341,0.334,0.312,0.322],
+    "Scene only":[0.325,0.326,0.339,0.323,0.004,null],
+    "Symbolic lookup":[0.256,0.260,0.257,0.341,0.462,0.456],
+    "True attributes":[0.250,0.254,0.249,0.252,0.47,0.47]
+  },
+  "assignment":{"Video + push":0.361,"Wrong boxes":0.350,"Paragraph":0.326,"One-hot slots":0.279,"Graph slots":0.276},
+  "inverse":{"pushes":[1,2,4,8],"Name classifier":[81.2,81.2,81.2,81.2],"Symbolic lookup":[86.3,93.8,97.9,99.8],"Randomized graph":[86.4,94.0,99.0,100.0]},
+  "actionGenome":{"columns":["seenReduction","heldOutReduction","heldOutRecall5"],"Copy last":[0,0,0.266],"Video":[0.173,0.176,0.252],"Relation loss":[0.097,0.099,0.236],"Graph + relation loss":[0.099,0.100,0.248],"Shuffled graph + relation loss":[0.098,0.099,0.243],"Concatenation":[0.172,0.176,0.243]},
+  "physics101":{"columns":["regular","exception"],"Angle rule":[99.9,3.3],"Video":[92.2,27.6],"Video + name":[96.6,40.6],"Video + name + mass":[96.7,37.4],"Video + name + facts":[97.4,43.9],"Outcome in text":[100.0,95.6],"Actual final features":[95.1,89.2]}
+}
