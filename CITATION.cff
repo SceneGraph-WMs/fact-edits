@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript if you use this evaluation companion."
-title: "Evaluating Knowledge Use in Video World Models through Counterfactual Fact Edits"
+title: "Evaluating How Graph-Based Video World Models Use External Knowledge About Object Properties"
 type: software
 authors:
   - family-names: Thareja
