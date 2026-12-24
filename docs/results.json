@@ -1,5 +1,5 @@
 {
-  "source": "Evaluating Knowledge Use in Video World Models through Counterfactual Fact Edits, manuscript. Values are rounded as reported.",
+  "source": "Evaluating How Graph-Based Video World Models Use External Knowledge About Object Properties, manuscript. Values are rounded as reported.",
   "samples": {"substitutionPairsPerGroup":200,"directEdits":153,"categoryEdits":147,"absentEdits":300,"attributePairs":332,"materials":32,"observationsPerMaterial":12,"regular":1552,"exception":240},
   "training": [
     {"name":"Fixed","hide":0,"direct":0.254,"inherited":0.255,"exception":0.314,"missing":0.261,"factCosine":-0.007,"categoryCosine":0.002,"absentRatio":0.930},
