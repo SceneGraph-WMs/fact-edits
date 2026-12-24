@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript if you use this evaluation companion."
+title: "Evaluating Knowledge Use in Video World Models through Counterfactual Fact Edits"
+type: software
+authors:
+  - family-names: Thareja
+    given-names: Madhur
+    affiliation: "Indian AI Research Organisation (IAIRO), India"
+  - family-names: Pawar
+    given-names: Anushka
+    affiliation: "Indian AI Research Organisation (IAIRO), India"
+  - family-names: Sheth
+    given-names: Amit
+    affiliation: "Indian AI Research Organisation (IAIRO), India"
+  - family-names: Roy
+    given-names: Kaushik
+    affiliation: "The University of Alabama, USA"
+repository-code: "https://github.com/SceneGraph-WMs/fact-edits"
+url: "https://scenegraph-wms.github.io/fact-edits/"
+keywords:
+  - video world models
+  - scene graphs
+  - counterfactual evaluation
