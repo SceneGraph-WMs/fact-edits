@@ -1,4 +1,4 @@
-# Evaluating Knowledge Use in Video World Models through Counterfactual Fact Edits
+# Evaluating How Graph-Based Video World Models Use External Knowledge About Object Properties
 
 **Madhur Thareja¹ · Anushka Pawar¹ · Amit Sheth¹ · Kaushik Roy²**  
 ¹ Indian AI Research Organisation (IAIRO), India · ² The University of Alabama, USA
@@ -7,7 +7,7 @@
 
 ![When a record changes, a model trained on fixed assignments has edit alignment −0.007. With randomized assignments it reaches 0.475.](docs/overview.svg)
 
-Can a video world model follow a revised fact about an object when its name, appearance and the applied action stay fixed? We compare two simulated futures after a controlled change in a material record. In a separate control we revise a fact about a material absent from the scene.
+We study how graph-conditioned video world models use external knowledge about object properties to predict physical interactions. In simulation, we change a recorded property while keeping the object’s name, appearance, and applied action fixed. We also test how models handle missing records, associate properties with the correct objects, and infer mass from motion. On Action Genome and Physics 101, we measure what semantic relations and material descriptions add to visual forecasts.
 
 ## What changes when training facts vary?
 
